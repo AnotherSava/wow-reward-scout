@@ -97,7 +97,8 @@ end
 
 local function ShowsTag(data, width)
     return (data.tag or "") ~= ""
-        and ns.TextWidth(data.text, PAGE_FONT) + ns.TextWidth(data.tag, PAGE_TAG_FONT) + PAGE_TAG_SPACE + CHAIN_ICON_SPACE <= width
+        and ns.TextWidth(data.text, PAGE_FONT) + ns.TextWidth(data.tag, PAGE_TAG_FONT) + PAGE_TAG_SPACE
+            + CHAIN_ICON_SPACE <= width
 end
 
 local function ShowChainTooltip(button)
@@ -178,7 +179,9 @@ local function Layout(data, width)
     local chainWidth = math.min(fitted, MAX_CHAIN_WIDTH, width - CHAIN_GAP - MIN_TEXT_WIDTH)
     local isWide = chainWidth >= MIN_CHAIN_WIDTH
     local leftWidth = isWide and width - chainWidth - CHAIN_GAP or width
-    layout = { width = width, isWide = isWide, leftWidth = leftWidth, chainWidth = chainWidth, chainHeight = chainHeight }
+    layout = {
+        width = width, isWide = isWide, leftWidth = leftWidth, chainWidth = chainWidth, chainHeight = chainHeight,
+    }
 
     local y = isWide and 0 or chainHeight + NARROW_GAP
     local mapWidth = data.onShowMap and ShowMapWidth() or 0
@@ -357,7 +360,8 @@ local CHAIN_TYPE = {
             if #elements > MAX_SHOWN_STEPS then
                 -- On the next frame, once the list has its size to centre the quest in.
                 C_Timer.After(0, function()
-                    if list:GetDataProvider() and list:GetDataProvider():Find(data.current) == elements[data.current] then
+                    local provider = list:GetDataProvider()
+                    if provider and provider:Find(data.current) == elements[data.current] then
                         list:ScrollToElementDataIndex(data.current, ScrollBoxConstants.AlignCenter, 0,
                             ScrollBoxConstants.NoScrollInterpolation)
                     end
