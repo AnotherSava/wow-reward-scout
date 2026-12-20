@@ -5,7 +5,9 @@ local Settings_ = {}
 ns.Settings = Settings_
 
 -- The order the options appear in the game's settings menu, each with its default. onChanged
--- applies a change at once, for an option whose effect is not rebuilt on the next tooltip or page.
+-- applies a change at once, for an option whose effect stays on screen until undone: MapFit
+-- scales the map only as Blizzard lays the panels out or the screen changes, and with the option
+-- off never scales it back.
 local OPTIONS = {
     { key = "showRewards", default = true, variable = "REWARDSCOUT_SHOW_REWARDS", label = "SETTINGS_SHOW_REWARDS" },
     { key = "upgradesOnly", default = false, variable = "REWARDSCOUT_UPGRADES_ONLY", label = "SETTINGS_UPGRADES_ONLY" },
@@ -22,7 +24,8 @@ local OPTIONS = {
 }
 
 ---The saved settings table. The game's settings menu writes into this same table, so a change
----applies the next time a tooltip is built.
+---applies the next time the add-on reads the option: as it builds a tooltip or Journey page, or
+---handles a click or the opening of the map.
 ---@return table
 function Settings_.Get()
     return RewardScoutSettings

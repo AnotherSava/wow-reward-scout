@@ -3,8 +3,9 @@ local L = ns.L
 local RewardIndex = ns.RewardIndex
 local Verdicts = ns.Verdicts
 
--- Adds reward items to the quest titles in Questie's map tooltips. Questie has no public hook for
--- these tooltips, so this wraps two of its internal functions:
+-- Adds reward items, and the mark of a chain that leads to an upgrade, to the quest titles in
+-- Questie's map tooltips. Questie has no public hook for these tooltips, so this wraps two of its
+-- internal functions:
 -- - MapIconTooltip.ShowOnTooltip collects a tooltip's quests and builds it, and leaves a _Rebuild
 --   function on the tooltip that Questie calls again when Shift is pressed or released.
 -- - QuestieLib:GetColoredQuestName makes every quest title those two build, including the
@@ -104,8 +105,9 @@ local function ItemMarkup(itemId, verdict)
 end
 
 -- Holding Shift lists the quests after a quest under "Next in chain", where their own items show
--- the upgrade. Questie lists them for an active quest, the titles that show their state, only
--- with its enableTooltipsNextInChainOnActiveQuests option.
+-- the upgrade. Under a title that shows its quest's state, the one above the quest's objectives,
+-- whatever icon is hovered, Questie lists them only with its enableTooltipsNextInChainOnActiveQuests
+-- option.
 local function ChainIsListed(showState)
     local profile = Questie.db.profile
     return IsShiftKeyDown() and profile.enableTooltipsNextInChain

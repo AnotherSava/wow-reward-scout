@@ -16,7 +16,7 @@ function JourneyLinkTargets.Get(row)
     return targets[row]
 end
 
----Wraps JourneyLinks.Link, once for every feature that calls this. Runs when Questie reports it is ready.
+---Wraps JourneyLinks.Link once, however many features call this. Runs when Questie reports it is ready.
 ---@return string? missing What Questie lacks, so that no row's target is known.
 function JourneyLinkTargets.Install()
     if installed then

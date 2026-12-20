@@ -1,8 +1,9 @@
 local addonName, ns = ...
 local L = ns.L
 
--- QuestieDB lists, for each item, the quests that reward it. The tooltips need the other
--- direction, so this builds quest -> reward items once, over every item QuestieDB knows.
+-- QuestieDB lists, for each item, the quests that reward it. The map tooltips and the Journey's
+-- quest pages need the other direction, so this builds quest -> reward items once, over every item
+-- QuestieDB knows.
 local RewardIndex = {}
 ns.RewardIndex = RewardIndex
 
