@@ -1,13 +1,27 @@
 local addonName, ns = ...
 local L = ns.L
 
--- The calls into Shortest Path Forever's public API (its Core/API.lua) that the Journey's and Dungeon
--- Journal's buttons share.
+-- What the Journey's and Dungeon Journal's buttons and the tracker's Plan journey entry share: the
+-- calls into Shortest Path Forever's public API (its Core/API.lua), and the buttons' icon and tooltip.
 local ShortestPath = {}
 ns.ShortestPath = ShortestPath
 
 -- The add-on's icon, which the buttons show.
 ShortestPath.ICON = "Interface\\AddOns\\ShortestPathForever\\media\\Icon"
+
+local ZoneDB
+
+---Gives a button the tooltip that says what a click on it does.
+function ShortestPath.AddTooltip(button)
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L.ROUTE_TOOLTIP, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+end
 
 ---@return table? api Shortest Path Forever's API, when it is loaded and of a version this knows
 function ShortestPath.GetAPI()
@@ -41,4 +55,26 @@ function ShortestPath.Navigate(uiMapId, x, y, name)
         return false
     end
     return true
+end
+
+---Readies NavigateToSpawn, which reads Questie's ZoneDB. Runs from the Install of each Questie feature
+---that calls it, once Questie reports it is ready.
+---@return string? missing What of Questie's this needs and did not find
+function ShortestPath.InstallSpawns()
+    ZoneDB = QuestieLoader:ImportModule("ZoneDB")
+    return ns.FindMissing({ { ZoneDB, "GetUiMapIdByAreaId", "ZoneDB.GetUiMapIdByAreaId" } })
+end
+
+---Plans a journey to a Questie spawn, and says in chat when the spawn has no place on a map.
+---@param spawn table? Questie's { x, y }, each 0 to 100
+---@param zoneId number? The spawn's area, as Questie's spawns are keyed
+---@param name string What the journey's stop is called
+---@return boolean planned Whether Shortest Path Forever took the journey
+function ShortestPath.NavigateToSpawn(spawn, zoneId, name)
+    local uiMapId = spawn and ZoneDB:GetUiMapIdByAreaId(zoneId)
+    if not uiMapId then
+        ns.Print(L.ERROR_ROUTE_NO_PLACE:format(name))
+        return false
+    end
+    return ShortestPath.Navigate(uiMapId, spawn[1] / 100, spawn[2] / 100, name)
 end

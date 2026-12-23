@@ -4,7 +4,7 @@ local L = ns.L
 -- Adds a Shortest Path Forever button next to the Show on Map button of the NPCs and objects on the
 -- Journey's pages, such as who starts and ends a quest under its Where: left of it, or below it where
 -- the row's name and text leave no room. It plans a journey to the nearest spawn, as Shift+clicking
--- the world map does.
+-- the world map does, and closes the Journey once Shortest Path takes it.
 --
 -- Questie has no hook for its rows, so this reads which NPC or object a row stands for from
 -- JourneyLinkTargets, and adds the button to the row's frame as the scroll box of each details pane
@@ -22,7 +22,7 @@ local EDGE = 2
 local INTO_TEXT = EDGE + 2 * BUTTON_WIDTH - (ACTION_SIZE + 14) + 4
 local TITLE_FONT, TEXT_FONT = "GameFontNormal", "GameFontHighlight"
 
-local QuestieDB, ZoneDB, DistanceUtils
+local QuestieDB, DistanceUtils, JourneyWindow
 
 local function PlanJourney(target)
     local entity
@@ -35,13 +35,11 @@ local function PlanJourney(target)
     if entity and entity.spawns then
         spawn, zoneId = DistanceUtils.GetNearestSpawn(entity.spawns)
     end
-    local uiMapId = spawn and ZoneDB:GetUiMapIdByAreaId(zoneId)
     local name = entity and entity.name or tostring(target.id)
-    if not uiMapId then
-        ns.Print(L.ERROR_ROUTE_NO_PLACE:format(name))
-        return
+    -- The journey shows on the map and the tracker, which the Journey window covers.
+    if ns.ShortestPath.NavigateToSpawn(spawn, zoneId, name) then
+        JourneyWindow.Hide()
     end
-    ns.ShortestPath.Navigate(uiMapId, spawn[1] / 100, spawn[2] / 100, name)
 end
 
 local function CreateButton(part)
@@ -56,14 +54,7 @@ local function CreateButton(part)
     button:SetScript("OnClick", function(self)
         PlanJourney(self.target)
     end)
-    button:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L.ROUTE_TOOLTIP, 1, 1, 1)
-        GameTooltip:Show()
-    end)
-    button:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
+    ns.ShortestPath.AddTooltip(button)
     part.RewardScoutRoute = button
     return button
 end
@@ -109,15 +100,15 @@ end
 function JourneyRoute.Install()
     local JourneyDetails = QuestieLoader:ImportModule("JourneyDetails")
     QuestieDB = QuestieLoader:ImportModule("QuestieDB")
-    ZoneDB = QuestieLoader:ImportModule("ZoneDB")
     DistanceUtils = QuestieLoader:ImportModule("DistanceUtils")
+    JourneyWindow = QuestieLoader:ImportModule("JourneyWindow")
     local missing = ns.FindMissing({
         { JourneyDetails, "Create", "JourneyDetails.Create" },
         { QuestieDB, "GetNPC", "QuestieDB.GetNPC" },
         { QuestieDB, "GetObject", "QuestieDB.GetObject" },
-        { ZoneDB, "GetUiMapIdByAreaId", "ZoneDB.GetUiMapIdByAreaId" },
         { DistanceUtils, "GetNearestSpawn", "DistanceUtils.GetNearestSpawn" },
-    }) or ns.JourneyLinkTargets.Install()
+        { JourneyWindow, "Hide", "JourneyWindow.Hide" },
+    }) or ns.ShortestPath.InstallSpawns() or ns.JourneyLinkTargets.Install()
     if missing then
         ns.Print(L.ERROR_JOURNEY_ROUTE_CHANGED:format(missing))
         return

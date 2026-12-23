@@ -3,7 +3,7 @@ local L = ns.L
 
 -- Adds a Plan journey button, for Shortest Path Forever, right of the Show on Map and Show Turn-in
 -- buttons on a quest's page in Dungeon Journal (ForeverDungeonJournal), which plans a journey to the
--- place that button shows on the map.
+-- place that button shows on the map, and closes Dungeon Journal once Shortest Path takes it.
 --
 -- Dungeon Journal has no API, so this reads its frame: the two buttons are fields of its main frame,
 -- created at PLAYER_LOGIN (CreateMainFrame in its Core/Journal.lua). Each time it fills a quest page
@@ -96,14 +96,7 @@ local function AddButton(mapButton)
     button:SetScript("OnClick", function()
         PlanJourney(mapButton)
     end)
-    button:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L.ROUTE_TOOLTIP, 1, 1, 1)
-        GameTooltip:Show()
-    end)
-    button:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
+    ns.ShortestPath.AddTooltip(button)
     -- A child of the map button, so Dungeon Journal hiding that button hides this one too. Dungeon
     -- Journal sizes and places the map button before it calls Show.
     hooksecurefunc(mapButton, "Show", function()
