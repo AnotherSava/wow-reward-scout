@@ -1,4 +1,4 @@
-local addonName, ns = ...
+local _, ns = ...
 local L = ns.L
 
 -- Adds a Shortest Path Forever button next to the Show on Map button of the NPCs and objects on the
@@ -12,7 +12,6 @@ local L = ns.L
 local JourneyRoute = {}
 ns.JourneyRoute = JourneyRoute
 
-local SPF_ICON = "Interface\\AddOns\\ShortestPathForever\\media\\Icon"
 -- Questie's Show on Map button of an entity row, from _CreateAction in its JourneyDetails.lua: its
 -- icon size, the button around it, and how far it is from the row's top right corner.
 local ACTION_SIZE = 20
@@ -25,17 +24,7 @@ local TITLE_FONT, TEXT_FONT = "GameFontNormal", "GameFontHighlight"
 
 local QuestieDB, ZoneDB, DistanceUtils
 
----@return table? api Shortest Path Forever's API, when it is loaded and of a version this knows
-local function GetRouteAPI()
-    local api = ShortestPathForever and ShortestPathForever.API
-    if type(api) == "table" and (api.version == 1 or api.version == 2) and type(api.Navigate) == "function" then
-        return api
-    end
-    return nil
-end
-
 local function PlanJourney(target)
-    local api = GetRouteAPI()
     local entity
     if target.kind == "npc" then
         entity = QuestieDB:GetNPC(target.id)
@@ -48,14 +37,11 @@ local function PlanJourney(target)
     end
     local uiMapId = spawn and ZoneDB:GetUiMapIdByAreaId(zoneId)
     local name = entity and entity.name or tostring(target.id)
-    if not (api and uiMapId) then
+    if not uiMapId then
         ns.Print(L.ERROR_ROUTE_NO_PLACE:format(name))
         return
     end
-    local planned, reason = api.Navigate(addonName, uiMapId, spawn[1] / 100, spawn[2] / 100, name)
-    if not planned then
-        ns.Print(L.ERROR_ROUTE_REFUSED:format(name, tostring(reason or L.ROUTE_NO_REASON)))
-    end
+    ns.ShortestPath.Navigate(uiMapId, spawn[1] / 100, spawn[2] / 100, name)
 end
 
 local function CreateButton(part)
@@ -65,7 +51,7 @@ local function CreateButton(part)
     local icon = button:CreateTexture(nil, "ARTWORK")
     icon:SetPoint("CENTER")
     icon:SetSize(ACTION_SIZE, ACTION_SIZE)
-    icon:SetTexture(SPF_ICON)
+    icon:SetTexture(ns.ShortestPath.ICON)
     button:SetHighlightAtlas("Options_List_Hover")
     button:SetScript("OnClick", function(self)
         PlanJourney(self.target)
@@ -101,7 +87,7 @@ local function OnRowInitialized(_, row, data)
     local target = part and data.type == "entity" and data.action and (data.npcId or data.icon or data.badges)
         and ns.JourneyLinkTargets.Get(data)
     local isPlace = target and (target.kind == "npc" or target.kind == "object")
-    if not (isPlace and ns.Settings.Get().journeyRoute and GetRouteAPI()) then
+    if not (isPlace and ns.Settings.Get().journeyRoute and ns.ShortestPath.GetAPI()) then
         if button then
             button:Hide()
         end

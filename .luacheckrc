@@ -31,6 +31,7 @@ read_globals = {
     "EventUtil",
     "GameTooltip",
     "hooksecurefunc",
+    "InCombatLockdown",
     "IsAltKeyDown",
     "IsControlKeyDown",
     "IsShiftKeyDown",
@@ -58,6 +59,10 @@ read_globals = {
     "PawnIsItemAnUpgrade",
     "PawnIsReady",
     "PawnUpgradeTexture",
+
+    -- Dungeon Journal.
+    "ForeverDungeonJournal_NS",
+    "ForeverDungeonJournalFrame",
 
     -- Shortest Path Forever.
     "ShortestPathForever",
