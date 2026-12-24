@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Reward Scout for Questie
-## Notes: Shows each quest's reward items, with Pawn's upgrade verdict, in Questie's map tooltips and Journey window, and marks chains that lead to an upgrade. In the Journey, puts a quest's chain beside its description and adds Shortest Path buttons, which Dungeon Journal's quest pages get too, and Plan journey to the tracker's quest menu; Alt+click on a map icon opens its quest there, and the Journey closes when Questie opens the map. Fits the windowed world map to the screen.
+## Notes: Shows each quest's reward items, with Pawn's upgrade verdict, in Questie's map tooltips and Journey window, and marks chains that lead to an upgrade. In the Journey, puts a quest's chain beside its description and adds Shortest Path buttons, which Dungeon Journal's quest pages get too, and Plan journey to the tracker's quest menu; Alt+click on a map icon opens its quest there, and the Journey closes when Questie opens the map. Fits the windowed world map to the screen, and closes it once Plan journey in its quest log starts a journey.
 ## Version: 0.1.0
 ## Category: Quests
 ## OptionalDeps: Questie, QuestieDB, Pawn, ShortestPathForever, ForeverDungeonJournal
@@ -21,6 +21,7 @@ JourneyClick.lua
 JourneyMapSwap.lua
 JourneyRoute.lua
 TrackerRoute.lua
+QuestLogRoute.lua
 DungeonJournalRoute.lua
 MapFit.lua
 Core.lua

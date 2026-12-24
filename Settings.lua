@@ -20,6 +20,8 @@ local OPTIONS = {
         label = "SETTINGS_CLOSE_JOURNEY_FOR_MAP" },
     { key = "journeyRoute", default = true, variable = "REWARDSCOUT_JOURNEY_ROUTE", label = "SETTINGS_JOURNEY_ROUTE" },
     { key = "trackerRoute", default = true, variable = "REWARDSCOUT_TRACKER_ROUTE", label = "SETTINGS_TRACKER_ROUTE" },
+    { key = "questLogRouteClosesMap", default = true, variable = "REWARDSCOUT_QUEST_LOG_ROUTE_CLOSES_MAP",
+        label = "SETTINGS_QUEST_LOG_ROUTE_CLOSES_MAP" },
     { key = "dungeonJournalRoute", default = true, variable = "REWARDSCOUT_DUNGEON_JOURNAL_ROUTE",
         label = "SETTINGS_DUNGEON_JOURNAL_ROUTE" },
     { key = "fitMap", default = true, variable = "REWARDSCOUT_FIT_MAP", label = "SETTINGS_FIT_MAP",
@@ -27,8 +29,9 @@ local OPTIONS = {
 }
 
 ---The saved settings table. The game's settings menu writes into this same table, so a change
----applies the next time the add-on reads the option: as it builds a tooltip, a Journey page or a
----Dungeon Journal quest page or a tracker menu, or handles a click or the opening of the map.
+---applies the next time the add-on reads the option: as it builds a tooltip, a Journey page, a
+---Dungeon Journal quest page, a tracker menu or the quest log's quest menu, or handles a click or
+---the opening of the map.
 ---@return table
 function Settings_.Get()
     return RewardScoutSettings

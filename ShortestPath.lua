@@ -3,6 +3,7 @@ local L = ns.L
 
 -- What the Journey's and Dungeon Journal's buttons and the tracker's Plan journey entry share: the
 -- calls into Shortest Path Forever's public API (its Core/API.lua), and the buttons' icon and tooltip.
+-- QuestLogRoute reads GetAPI too, to hear when a journey starts or changes.
 local ShortestPath = {}
 ns.ShortestPath = ShortestPath
 

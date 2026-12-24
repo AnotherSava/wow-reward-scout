@@ -11,6 +11,7 @@ loader:SetScript("OnEvent", function(self, _, loadedName)
 
     ns.Settings.Initialize()
     ns.MapFit.Install()
+    ns.QuestLogRoute.Install()
     if C_AddOns.IsAddOnLoaded("ForeverDungeonJournal") then
         ns.DungeonJournalRoute.Install()
     end
