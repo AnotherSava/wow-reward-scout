@@ -23,7 +23,7 @@ ns.L = setmetatable({
     SETTINGS_QUEST_LOG_ROUTE_CLOSES_MAP = "Close the map after Plan journey in the quest log",
     SETTINGS_QUEST_LOG_ROUTE_CLOSES_MAP_TOOLTIP = "When Shortest Path Forever's Plan journey, in the menu a right-click on a quest in the map's quest log opens, starts a journey, the map and its quest log close so that they do not cover the journey's arrow and tracker. They stay open when Shortest Path refuses the journey, when the pick is made in combat, and when the pick is the place already being guided to.",
     SETTINGS_DUNGEON_JOURNAL_ROUTE = "Add Shortest Path buttons to Dungeon Journal",
-    SETTINGS_DUNGEON_JOURNAL_ROUTE_TOOLTIP = "With Shortest Path Forever and Dungeon Journal installed, a quest's page in Dungeon Journal gets a Plan journey button right of Show on Map and Show Turn-in, shown as the Shortest Path icon where the row has no room for the label, that plans a journey to the place that button shows and closes Dungeon Journal. Takes effect at the next page Dungeon Journal opens.",
+    SETTINGS_DUNGEON_JOURNAL_ROUTE_TOOLTIP = "With Shortest Path Forever and Dungeon Journal installed, a quest's page in Dungeon Journal gets a Plan journey button right of Show on Map and Show Turn-in, shown as the Shortest Path icon where the row has no room for the label, that plans a journey to the place that button shows and closes Dungeon Journal. A dungeon's page gets one after its Route button, which plans a journey to the dungeon's entrance. Takes effect at the next page Dungeon Journal opens.",
     SETTINGS_FIT_MAP = "Fit the windowed world map to the screen",
     SETTINGS_FIT_MAP_TOOLTIP = "Scales the world map, with its quest log, up to the edges of the screen. The maximized map keeps its own size.",
 
