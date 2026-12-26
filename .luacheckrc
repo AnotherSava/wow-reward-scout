@@ -23,15 +23,19 @@ read_globals = {
     "C_InputInterfaceStyle",
     "C_Item",
     "C_Timer",
+    "C_TradeSkillUI",
     "CallErrorHandler",
     "ChatFrameUtil",
     "CreateDataProvider",
+    "CreateFont",
     "CreateFrame",
     "CreateScrollBoxListLinearView",
     "Enum",
     "EventRegistry",
     "EventUtil",
     "GameTooltip",
+    "GameTooltipText",
+    "GetRealmName",
     "GetTime",
     "HideUIPanel",
     "hooksecurefunc",
@@ -40,6 +44,7 @@ read_globals = {
     "IsControlKeyDown",
     "IsShiftKeyDown",
     "Menu",
+    "NORMAL_FONT_COLOR",
     "REWARDS",
     "ScrollBoxConstants",
     "ScrollUtil",
@@ -47,6 +52,9 @@ read_globals = {
     "SHOW_MAP",
     "strsplit",
     "strtrim",
+    "TooltipDataProcessor",
+    "TRANSMOGRIFY_TOOLTIP_APPEARANCE_KNOWN",
+    "TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN",
     "UIParent",
     "wipe",
     "WorldMapFrame",
@@ -71,4 +79,8 @@ read_globals = {
 
     -- Shortest Path Forever.
     "ShortestPathForever",
+
+    -- TradeSkillMaster: its public API, and its saved variables for the tooltip settings TSM_API lacks.
+    "TradeSkillMasterDB",
+    "TSM_API",
 }

@@ -15,6 +15,7 @@ loader:SetScript("OnEvent", function(self, _, loadedName)
     if C_AddOns.IsAddOnLoaded("ForeverDungeonJournal") then
         ns.DungeonJournalRoute.Install()
     end
+    ns.RecipeProfit.Install()
 
     -- The quest features build on Questie; without it, the rest still works.
     if not C_AddOns.IsAddOnLoaded("Questie") then
