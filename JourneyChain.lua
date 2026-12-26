@@ -21,6 +21,8 @@ local JourneyDetails, JourneyIcon, JourneyScrollBox, QuestieJourneyUtils, Questi
 
 local TITLE_ROW = "rewardScoutTitle"
 local TOP_ROW = "rewardScoutChain"
+-- JourneyRoute finds the column's Show Map by its row's type.
+JourneyChain.TOP_ROW = TOP_ROW
 local CHAIN_ICON = "Interface\\AddOns\\" .. addonName .. "\\Textures\\ChainLink.png"
 local CHAIN_ICON_WIDTH, CHAIN_ICON_HEIGHT = 24, 12
 local CHAIN_ICON_SPACE = CHAIN_ICON_WIDTH + 10 -- Kept free for the icon right of the title
@@ -184,7 +186,8 @@ local function Layout(data, width)
     }
 
     local y = isWide and 0 or chainHeight + NARROW_GAP
-    local mapWidth = data.onShowMap and ShowMapWidth() or 0
+    -- With room for JourneyRoute's button left of Show Map
+    local mapWidth = data.onShowMap and ShowMapWidth() + ns.JourneyRoute.RoomBesideShowMap(data) or 0
     layout.statusY, layout.statusTextWidth = y, leftWidth - mapWidth
     layout.statusHeight = math.max(STATUS_HEIGHT, ns.TextHeight(data.status, TEXT_FONT, layout.statusTextWidth) + 4)
     y = y + layout.statusHeight

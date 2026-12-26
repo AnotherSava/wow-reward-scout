@@ -19,18 +19,23 @@ local OPTIONS = {
     { key = "closeJourneyForMap", default = true, variable = "REWARDSCOUT_CLOSE_JOURNEY_FOR_MAP",
         label = "SETTINGS_CLOSE_JOURNEY_FOR_MAP" },
     { key = "journeyRoute", default = true, variable = "REWARDSCOUT_JOURNEY_ROUTE", label = "SETTINGS_JOURNEY_ROUTE" },
+    { key = "journeyPageMapButton", default = true, variable = "REWARDSCOUT_JOURNEY_PAGE_MAP_BUTTON",
+        label = "SETTINGS_JOURNEY_PAGE_MAP_BUTTON" },
     { key = "trackerRoute", default = true, variable = "REWARDSCOUT_TRACKER_ROUTE", label = "SETTINGS_TRACKER_ROUTE" },
     { key = "questLogRouteClosesMap", default = true, variable = "REWARDSCOUT_QUEST_LOG_ROUTE_CLOSES_MAP",
         label = "SETTINGS_QUEST_LOG_ROUTE_CLOSES_MAP" },
     { key = "dungeonJournalRoute", default = true, variable = "REWARDSCOUT_DUNGEON_JOURNAL_ROUTE",
         label = "SETTINGS_DUNGEON_JOURNAL_ROUTE" },
+    { key = "recipeProfit", default = true, variable = "REWARDSCOUT_RECIPE_PROFIT",
+        label = "SETTINGS_RECIPE_PROFIT" },
+    { key = "tidyRecipes", default = true, variable = "REWARDSCOUT_TIDY_RECIPES", label = "SETTINGS_TIDY_RECIPES" },
     { key = "fitMap", default = true, variable = "REWARDSCOUT_FIT_MAP", label = "SETTINGS_FIT_MAP",
         onChanged = function() ns.MapFit.OnSettingChanged() end },
 }
 
 ---The saved settings table. The game's settings menu writes into this same table, so a change
 ---applies the next time the add-on reads the option: as it builds a tooltip, a Journey page, a
----Dungeon Journal quest page, a tracker menu or the quest log's quest menu, or handles a click or
+---Dungeon Journal quest page, a tracker menu, the quest log's quest menu or a recipe's tooltip, or handles a click or
 ---the opening of the map.
 ---@return table
 function Settings_.Get()

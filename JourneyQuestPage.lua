@@ -4,9 +4,11 @@ local RewardIndex = ns.RewardIndex
 local Verdicts = ns.Verdicts
 
 -- Changes the quest pages of Questie's Journey window: JourneyChain moves the quest's chain beside
--- its description, and JourneyRewards adds its reward items. Questie has no public hook for the
--- page, so this wraps JourneyQuestDetails.GetRows, which lists the page's rows, and shows the page
--- again once the items it shows as loading have loaded, or the reward index it was built before is.
+-- its description, JourneyRewards adds its reward items, and JourneyRoute its Shortest Path buttons
+-- to the status line and the footer, once the chain has moved the status line. Questie has no public
+-- hook for the page, so this wraps JourneyQuestDetails.GetRows, which lists the page's rows, and shows
+-- the page again once the items it shows as loading have loaded, or the reward index it was built
+-- before is.
 local JourneyQuestPage = {}
 ns.JourneyQuestPage = JourneyQuestPage
 
@@ -46,6 +48,7 @@ function JourneyQuestPage.Install()
                 Verdicts.StartBuild()
                 local waiting = (not chainMissing) and ns.JourneyChain.Arrange(rows, quest)
                 waiting = ns.JourneyRewards.AddItems(rows, quest.Id, showAgain) or waiting
+                ns.JourneyRoute.AddToQuestPage(rows, quest)
                 -- Before the reward index is built, the page has neither its items nor the chain's arrows.
                 pendingPage = (waiting or not RewardIndex.IsReady()) and showAgain or nil
             end, CallErrorHandler)

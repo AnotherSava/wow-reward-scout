@@ -4,9 +4,12 @@ local L = ns.L
 -- Adds Plan journey, for Shortest Path Forever, to the menu a right-click on a quest in Questie's
 -- tracker opens, after its Show on Map. It plans a journey to the place Questie's own Set TomTom
 -- Target picks: the nearest spawn of an unfinished objective, or the finisher once the quest is done.
+-- Each objective's submenu gets one too, after the objective's own Show on Map, to the nearest spawn
+-- of that objective, as the objective's Set TomTom Target picks.
 --
 -- Questie has no hook for the menu, so this wraps TrackerMenu.GetMenuForQuest (its
--- Modules/Tracker/LinePool/TrackerMenu.lua), which builds the menu each time it opens.
+-- Modules/Tracker/LinePool/TrackerMenu.lua), which builds the menu each time it opens, and
+-- TrackerMenu.addShowObjectivesOnMapOption, which adds an objective's Show on Map as it does.
 local TrackerRoute = {}
 ns.TrackerRoute = TrackerRoute
 
@@ -21,6 +24,22 @@ local function PlanJourney(questId, expectedQuest)
         spawn, zoneId, name = DistanceUtils.GetNearestSpawnForQuest(quest)
     end
     ns.ShortestPath.NavigateToSpawn(spawn, zoneId, tostring(name or questId))
+end
+
+---Plans the journey to the objective's nearest spawn, from the quest as it is at the click, with the
+---check the objective's own entries make (_GetCurrentMapCapabilities in Questie's TrackerMenu.lua).
+local function PlanObjectiveJourney(quest, objective)
+    local _, capabilities = TrackerMapEligibility.RefreshAndGetCapabilities(quest.Id, quest)
+    local spawn, zoneId, name
+    if capabilities and capabilities.objectives[objective] then
+        spawn, zoneId, name = DistanceUtils.GetNearestObjective(objective.spawnList)
+    end
+    ns.ShortestPath.NavigateToSpawn(spawn, zoneId, tostring(name or objective.Description or quest.Id))
+end
+
+---@return boolean Whether the menus get Plan journey now.
+local function IsOn()
+    return ns.Settings.Get().trackerRoute and ns.ShortestPath.GetAPI() ~= nil
 end
 
 ---@return number? index Where Questie's quest-wide Show on Map is in the menu. Objectives' own Show on
@@ -55,7 +74,7 @@ function TrackerRoute.Install()
     local getMenu = TrackerMenu.GetMenuForQuest
     TrackerMenu.GetMenuForQuest = function(self, quest, ...)
         local menu = getMenu(self, quest, ...)
-        if type(menu) ~= "table" or not quest or not (ns.Settings.Get().trackerRoute and ns.ShortestPath.GetAPI()) then
+        if type(menu) ~= "table" or not quest or not IsOn() then
             return menu
         end
         -- The same test Questie gives Set TomTom Target, so the entry is there when a place is.
@@ -71,5 +90,26 @@ function TrackerRoute.Install()
             })
         end
         return menu
+    end
+
+    local objectiveMissing = ns.FindMissing({
+        { TrackerMenu, "addShowObjectivesOnMapOption", "TrackerMenu.addShowObjectivesOnMapOption" },
+        { DistanceUtils, "GetNearestObjective", "DistanceUtils.GetNearestObjective" },
+    })
+    if objectiveMissing then
+        ns.Print(L.ERROR_TRACKER_OBJECTIVE_ROUTE_CHANGED:format(objectiveMissing))
+        return
+    end
+    local addShowOnMap = TrackerMenu.addShowObjectivesOnMapOption
+    TrackerMenu.addShowObjectivesOnMapOption = function(menu, quest, objective, ...)
+        addShowOnMap(menu, quest, objective, ...)
+        if type(menu) == "table" and quest and objective and IsOn() then
+            table.insert(menu, {
+                text = L.ROUTE_BUTTON,
+                func = function()
+                    PlanObjectiveJourney(quest, objective)
+                end,
+            })
+        end
     end
 end
